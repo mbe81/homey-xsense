@@ -1,0 +1,71 @@
+{
+  "id": "nl.mbe81.xsense",
+  "version": "0.2.0",
+  "compatibility": ">=12.2.0",
+  "sdk": 3,
+  "platforms": [
+    "local"
+  ],
+  "name": {
+    "en": "X-Sense Local",
+    "nl": "X-Sense Lokaal"
+  },
+  "description": {
+    "en": "Smoke and CO alarms, without the cloud",
+    "nl": "Rook- en CO-melders, zonder cloud"
+  },
+  "category": [
+    "security"
+  ],
+  "tags": {
+    "en": [
+      "x-sense",
+      "xsense",
+      "smoke",
+      "smoke detector",
+      "carbon monoxide",
+      "co",
+      "heat",
+      "fire alarm",
+      "local",
+      "mqtt"
+    ],
+    "nl": [
+      "x-sense",
+      "xsense",
+      "rookmelder",
+      "koolmonoxide",
+      "co-melder",
+      "hittemelder",
+      "brandalarm",
+      "lokaal",
+      "mqtt"
+    ]
+  },
+  "permissions": [],
+  "brandColor": "#D70010",
+  "images": {
+    "small": "/assets/images/small.png",
+    "large": "/assets/images/large.png",
+    "xlarge": "/assets/images/xlarge.png"
+  },
+  "author": {
+    "name": "mbe81",
+    "email": "marcel@vandenberg.me"
+  },
+  "support": "https://github.com/mbe81/homey-xsense/issues",
+  "source": "https://github.com/mbe81/homey-xsense",
+  "bugs": {
+    "url": "https://github.com/mbe81/homey-xsense/issues"
+  },
+  "api": {
+    "getStatus": {
+      "method": "GET",
+      "path": "/status"
+    },
+    "requestUpdate": {
+      "method": "POST",
+      "path": "/refresh"
+    }
+  }
+}

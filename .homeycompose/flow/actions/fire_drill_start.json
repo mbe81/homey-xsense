@@ -1,0 +1,86 @@
+{
+  "title": {
+    "en": "Start a fire drill",
+    "nl": "Start een brandoefening"
+  },
+  "titleFormatted": {
+    "en": "Start a fire drill with [[tone]] sound for [[duration]]",
+    "nl": "Start een brandoefening met [[tone]]geluid gedurende [[duration]]"
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=xsense&capabilities=xsense_fire_drill"
+    },
+    {
+      "name": "tone",
+      "type": "dropdown",
+      "values": [
+        {
+          "id": "smoke",
+          "label": {
+            "en": "smoke",
+            "nl": "rook"
+          }
+        },
+        {
+          "id": "co",
+          "label": {
+            "en": "CO",
+            "nl": "CO-"
+          }
+        }
+      ],
+      "title": {
+        "en": "Alarm sound",
+        "nl": "Alarmgeluid"
+      }
+    },
+    {
+      "name": "duration",
+      "type": "dropdown",
+      "values": [
+        {
+          "id": "30",
+          "label": {
+            "en": "30 seconds",
+            "nl": "30 seconden"
+          }
+        },
+        {
+          "id": "60",
+          "label": {
+            "en": "60 seconds",
+            "nl": "60 seconden"
+          }
+        },
+        {
+          "id": "90",
+          "label": {
+            "en": "90 seconds",
+            "nl": "90 seconden"
+          }
+        },
+        {
+          "id": "120",
+          "label": {
+            "en": "2 minutes",
+            "nl": "2 minuten"
+          }
+        },
+        {
+          "id": "300",
+          "label": {
+            "en": "5 minutes",
+            "nl": "5 minuten"
+          }
+        }
+      ],
+      "title": {
+        "en": "Duration",
+        "nl": "Duur"
+      }
+    }
+  ]
+}

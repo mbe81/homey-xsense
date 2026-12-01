@@ -1,0 +1,272 @@
+[
+ {
+  "topic": "xsense/sbs50/SBS500A1B2C3D/availability",
+  "payload": "online",
+  "retain": true
+ },
+ {
+  "topic": "homeassistant/binary_sensor/SBS500A1B2C3D_00000001/SBS500A1B2C3D_00000001_online/config",
+  "payload": "{\"device\":{\"identifiers\":[\"SBS500A1B2C3D_00000001\"],\"name\":\"Carbon Monoxide Alarm(SBS500A1B2C3D_00000001)\",\"manufacturer\":\"X-SENSE\",\"model\":\"XC01-M\",\"sw_version\":\"v1.8.0\"},\"name\":\"Online Status\",\"unique_id\":\"SBS500A1B2C3D_00000001_online\",\"state_topic\":\"homeassistant/binary_sensor/SBS500A1B2C3D_00000001/SBS500A1B2C3D_00000001_online/state\",\"device_class\":\"connectivity\",\"payload_on\":\"Online\",\"payload_off\":\"Offline\",\"value_template\":\"{{ value_json.status }}\",\"entity_category\":\"diagnostic\",\"qos\":1,\"retain\":true,\"availability\":[{\"topic\":\"xsense/sbs50/SBS500A1B2C3D/availability\"}],\"availability_mode\":\"all\"}",
+  "retain": true
+ },
+ {
+  "topic": "homeassistant/binary_sensor/SBS500A1B2C3D_00000001/SBS500A1B2C3D_00000001_battery/config",
+  "payload": "{\"device\":{\"identifiers\":[\"SBS500A1B2C3D_00000001\"],\"name\":\"Carbon Monoxide Alarm(SBS500A1B2C3D_00000001)\",\"manufacturer\":\"X-SENSE\",\"model\":\"XC01-M\",\"sw_version\":\"v1.8.0\"},\"name\":\"Battery Status\",\"unique_id\":\"SBS500A1B2C3D_00000001_battery\",\"state_topic\":\"homeassistant/binary_sensor/SBS500A1B2C3D_00000001/SBS500A1B2C3D_00000001_battery/state\",\"device_class\":\"battery\",\"payload_on\":\"Low\",\"payload_off\":\"Normal\",\"value_template\":\"{{ value_json.status }}\",\"entity_category\":\"diagnostic\",\"qos\":1,\"retain\":true,\"availability\":[{\"topic\":\"xsense/sbs50/SBS500A1B2C3D/availability\"},{\"topic\":\"homeassistant/binary_sensor/SBS500A1B2C3D_00000001/SBS500A1B2C3D_00000001_online/state\",\"value_template\":\"{{ 'online' if value_json.status == 'Online' else 'offline' }}\"}],\"availability_mode\":\"all\"}",
+  "retain": true
+ },
+ {
+  "topic": "homeassistant/binary_sensor/SBS500A1B2C3D_00000001/SBS500A1B2C3D_00000001_lifeend/config",
+  "payload": "{\"device\":{\"identifiers\":[\"SBS500A1B2C3D_00000001\"],\"name\":\"Carbon Monoxide Alarm(SBS500A1B2C3D_00000001)\",\"manufacturer\":\"X-SENSE\",\"model\":\"XC01-M\",\"sw_version\":\"v1.8.0\"},\"name\":\"End of Life\",\"unique_id\":\"SBS500A1B2C3D_00000001_lifeend\",\"state_topic\":\"homeassistant/binary_sensor/SBS500A1B2C3D_00000001/SBS500A1B2C3D_00000001_lifeend/state\",\"device_class\":\"problem\",\"payload_on\":\"EOL\",\"payload_off\":\"Normal\",\"value_template\":\"{{ value_json.status }}\",\"entity_category\":\"diagnostic\",\"qos\":1,\"retain\":true,\"availability\":[{\"topic\":\"xsense/sbs50/SBS500A1B2C3D/availability\"},{\"topic\":\"homeassistant/binary_sensor/SBS500A1B2C3D_00000001/SBS500A1B2C3D_00000001_online/state\",\"value_template\":\"{{ 'online' if value_json.status == 'Online' else 'offline' }}\"}],\"availability_mode\":\"all\"}",
+  "retain": true
+ },
+ {
+  "topic": "homeassistant/binary_sensor/SBS500A1B2C3D_00000001/SBS500A1B2C3D_00000001_coalarm/config",
+  "payload": "{\"device\":{\"identifiers\":[\"SBS500A1B2C3D_00000001\"],\"name\":\"Carbon Monoxide Alarm(SBS500A1B2C3D_00000001)\",\"manufacturer\":\"X-SENSE\",\"model\":\"XC01-M\",\"sw_version\":\"v1.8.0\"},\"name\":\"CO Status\",\"unique_id\":\"SBS500A1B2C3D_00000001_coalarm\",\"state_topic\":\"homeassistant/binary_sensor/SBS500A1B2C3D_00000001/SBS500A1B2C3D_00000001_coalarm/state\",\"device_class\":\"carbon_monoxide\",\"payload_on\":\"Detected\",\"payload_off\":\"Cleared\",\"value_template\":\"{{ value_json.status }}\",\"qos\":1,\"retain\":true,\"availability\":[{\"topic\":\"xsense/sbs50/SBS500A1B2C3D/availability\"},{\"topic\":\"homeassistant/binary_sensor/SBS500A1B2C3D_00000001/SBS500A1B2C3D_00000001_online/state\",\"value_template\":\"{{ 'online' if value_json.status == 'Online' else 'offline' }}\"}],\"availability_mode\":\"all\"}",
+  "retain": true
+ },
+ {
+  "topic": "homeassistant/binary_sensor/SBS500A1B2C3D_00000001/SBS500A1B2C3D_00000001_cofault/config",
+  "payload": "{\"device\":{\"identifiers\":[\"SBS500A1B2C3D_00000001\"],\"name\":\"Carbon Monoxide Alarm(SBS500A1B2C3D_00000001)\",\"manufacturer\":\"X-SENSE\",\"model\":\"XC01-M\",\"sw_version\":\"v1.8.0\"},\"name\":\"CO Fault Status\",\"unique_id\":\"SBS500A1B2C3D_00000001_cofault\",\"state_topic\":\"homeassistant/binary_sensor/SBS500A1B2C3D_00000001/SBS500A1B2C3D_00000001_cofault/state\",\"device_class\":\"problem\",\"payload_on\":\"Fault\",\"payload_off\":\"Normal\",\"value_template\":\"{{ value_json.status }}\",\"entity_category\":\"diagnostic\",\"qos\":1,\"retain\":true,\"availability\":[{\"topic\":\"xsense/sbs50/SBS500A1B2C3D/availability\"},{\"topic\":\"homeassistant/binary_sensor/SBS500A1B2C3D_00000001/SBS500A1B2C3D_00000001_online/state\",\"value_template\":\"{{ 'online' if value_json.status == 'Online' else 'offline' }}\"}],\"availability_mode\":\"all\"}",
+  "retain": true
+ },
+ {
+  "topic": "homeassistant/binary_sensor/SBS500A1B2C3D_00000001/SBS500A1B2C3D_00000001_muted/config",
+  "payload": "{\"device\":{\"identifiers\":[\"SBS500A1B2C3D_00000001\"],\"name\":\"Carbon Monoxide Alarm(SBS500A1B2C3D_00000001)\",\"manufacturer\":\"X-SENSE\",\"model\":\"XC01-M\",\"sw_version\":\"v1.8.0\"},\"name\":\"Mute Status\",\"unique_id\":\"SBS500A1B2C3D_00000001_muted\",\"state_topic\":\"homeassistant/binary_sensor/SBS500A1B2C3D_00000001/SBS500A1B2C3D_00000001_muted/state\",\"payload_on\":\"Muted\",\"payload_off\":\"Normal\",\"value_template\":\"{{ value_json.status }}\",\"entity_category\":\"diagnostic\",\"qos\":1,\"retain\":true,\"availability\":[{\"topic\":\"xsense/sbs50/SBS500A1B2C3D/availability\"},{\"topic\":\"homeassistant/binary_sensor/SBS500A1B2C3D_00000001/SBS500A1B2C3D_00000001_online/state\",\"value_template\":\"{{ 'online' if value_json.status == 'Online' else 'offline' }}\"}],\"availability_mode\":\"all\"}",
+  "retain": true
+ },
+ {
+  "topic": "homeassistant/sensor/SBS500A1B2C3D_00000001/SBS500A1B2C3D_00000001_co_ppm/config",
+  "payload": "{\"name\":\"CO Concentration\",\"unique_id\":\"SBS500A1B2C3D_00000001_co_ppm\",\"state_topic\":\"homeassistant/sensor/SBS500A1B2C3D_00000001/SBS500A1B2C3D_00000001_co_ppm/state\",\"device_class\":\"carbon_monoxide\",\"state_class\":\"measurement\",\"unit_of_measurement\":\"ppm\",\"qos\":1,\"retain\":true,\"availability\":[{\"topic\":\"xsense/sbs50/SBS500A1B2C3D/availability\"},{\"topic\":\"homeassistant/binary_sensor/SBS500A1B2C3D_00000001/SBS500A1B2C3D_00000001_online/state\",\"value_template\":\"{{ 'online' if value_json.status == 'Online' else 'offline' }}\"}],\"availability_mode\":\"all\",\"device\":{\"identifiers\":[\"SBS500A1B2C3D_00000001\"],\"name\":\"Carbon Monoxide Alarm(SBS500A1B2C3D_00000001)\",\"manufacturer\":\"X-SENSE\",\"model\":\"XC01-M\",\"sw_version\":\"v1.8.0\"}}",
+  "retain": true
+ },
+ {
+  "topic": "homeassistant/button/SBS500A1B2C3D_00000001/SBS500A1B2C3D_00000001_self_test/config",
+  "payload": "{\"name\":\"Self Test\",\"icon\":\"mdi:clipboard-check-outline\",\"unique_id\":\"SBS500A1B2C3D_00000001_self_test\",\"command_topic\":\"xsense/sbs50/SBS500A1B2C3D/device/00000001/cmd\",\"payload_press\":\"PRESS\",\"command_template\":\"{\\\"requestId\\\":\\\"ha-{{ now().strftime('%Y%m%d%H%M%S%f') }}\\\",\\\"cmd\\\":\\\"self_test\\\",\\\"params\\\":{}}\",\"entity_category\":\"config\",\"visible_by_default\":false,\"qos\":1,\"retain\":false,\"availability\":[{\"topic\":\"xsense/sbs50/SBS500A1B2C3D/availability\"},{\"topic\":\"homeassistant/binary_sensor/SBS500A1B2C3D_00000001/SBS500A1B2C3D_00000001_online/state\",\"value_template\":\"{{ 'online' if value_json.status == 'Online' else 'offline' }}\"}],\"availability_mode\":\"all\",\"device\":{\"identifiers\":[\"SBS500A1B2C3D_00000001\"],\"name\":\"Carbon Monoxide Alarm(SBS500A1B2C3D_00000001)\",\"manufacturer\":\"X-SENSE\",\"model\":\"XC01-M\",\"sw_version\":\"v1.8.0\"}}",
+  "retain": true
+ },
+ {
+  "topic": "homeassistant/binary_sensor/SBS500A1B2C3D_00000001/SBS500A1B2C3D_00000001_test_problem/config",
+  "payload": "{\"name\":\"Self Test Status\",\"unique_id\":\"SBS500A1B2C3D_00000001_test_problem\",\"state_topic\":\"xsense/sbs50/SBS500A1B2C3D_00000001/self_test/state\",\"device_class\":\"problem\",\"payload_on\":\"ON\",\"payload_off\":\"OFF\",\"value_template\":\"{{ 'ON' if value_json.problem else 'OFF' }}\",\"json_attributes_topic\":\"xsense/sbs50/SBS500A1B2C3D_00000001/self_test/state\",\"json_attributes_template\":\"{{ value_json | tojson }}\",\"entity_category\":\"diagnostic\",\"qos\":1,\"availability\":[{\"topic\":\"xsense/sbs50/SBS500A1B2C3D/availability\"},{\"topic\":\"homeassistant/binary_sensor/SBS500A1B2C3D_00000001/SBS500A1B2C3D_00000001_online/state\",\"value_template\":\"{{ 'online' if value_json.status == 'Online' else 'offline' }}\"}],\"availability_mode\":\"all\",\"device\":{\"identifiers\":[\"SBS500A1B2C3D_00000001\"],\"name\":\"Carbon Monoxide Alarm(SBS500A1B2C3D_00000001)\",\"manufacturer\":\"X-SENSE\",\"model\":\"XC01-M\"}}",
+  "retain": true
+ },
+ {
+  "topic": "homeassistant/button/SBS500A1B2C3D_00000001/SBS500A1B2C3D_00000001_mute/config",
+  "payload": "{\"name\":\"Mute\",\"icon\":\"mdi:volume-off\",\"unique_id\":\"SBS500A1B2C3D_00000001_mute\",\"command_topic\":\"xsense/sbs50/SBS500A1B2C3D/device/00000001/cmd\",\"payload_press\":\"PRESS\",\"command_template\":\"{\\\"requestId\\\":\\\"ha-{{ now().strftime('%Y%m%d%H%M%S%f') }}\\\",\\\"cmd\\\":\\\"mute\\\",\\\"params\\\":{}}\",\"entity_category\":\"config\",\"visible_by_default\":false,\"qos\":1,\"retain\":false,\"availability\":[{\"topic\":\"xsense/sbs50/SBS500A1B2C3D/availability\"},{\"topic\":\"homeassistant/binary_sensor/SBS500A1B2C3D_00000001/SBS500A1B2C3D_00000001_online/state\",\"value_template\":\"{{ 'online' if value_json.status == 'Online' else 'offline' }}\"}],\"availability_mode\":\"all\",\"device\":{\"identifiers\":[\"SBS500A1B2C3D_00000001\"],\"name\":\"Carbon Monoxide Alarm(SBS500A1B2C3D_00000001)\",\"manufacturer\":\"X-SENSE\",\"model\":\"XC01-M\",\"sw_version\":\"v1.8.0\"}}",
+  "retain": true
+ },
+ {
+  "topic": "homeassistant/binary_sensor/SBS500A1B2C3D_00000003/SBS500A1B2C3D_00000003_online/config",
+  "payload": "{\"device\":{\"identifiers\":[\"SBS500A1B2C3D_00000003\"],\"name\":\"Smoke Alarm(SBS500A1B2C3D_00000003)\",\"manufacturer\":\"X-SENSE\",\"model\":\"XS0B-MR\",\"sw_version\":\"v1.4.0\"},\"name\":\"Online Status\",\"unique_id\":\"SBS500A1B2C3D_00000003_online\",\"state_topic\":\"homeassistant/binary_sensor/SBS500A1B2C3D_00000003/SBS500A1B2C3D_00000003_online/state\",\"device_class\":\"connectivity\",\"payload_on\":\"Online\",\"payload_off\":\"Offline\",\"value_template\":\"{{ value_json.status }}\",\"entity_category\":\"diagnostic\",\"qos\":1,\"retain\":true,\"availability\":[{\"topic\":\"xsense/sbs50/SBS500A1B2C3D/availability\"}],\"availability_mode\":\"all\"}",
+  "retain": true
+ },
+ {
+  "topic": "homeassistant/binary_sensor/SBS500A1B2C3D_00000003/SBS500A1B2C3D_00000003_battery/config",
+  "payload": "{\"device\":{\"identifiers\":[\"SBS500A1B2C3D_00000003\"],\"name\":\"Smoke Alarm(SBS500A1B2C3D_00000003)\",\"manufacturer\":\"X-SENSE\",\"model\":\"XS0B-MR\",\"sw_version\":\"v1.4.0\"},\"name\":\"Battery Status\",\"unique_id\":\"SBS500A1B2C3D_00000003_battery\",\"state_topic\":\"homeassistant/binary_sensor/SBS500A1B2C3D_00000003/SBS500A1B2C3D_00000003_battery/state\",\"device_class\":\"battery\",\"payload_on\":\"Low\",\"payload_off\":\"Normal\",\"value_template\":\"{{ value_json.status }}\",\"entity_category\":\"diagnostic\",\"qos\":1,\"retain\":true,\"availability\":[{\"topic\":\"xsense/sbs50/SBS500A1B2C3D/availability\"},{\"topic\":\"homeassistant/binary_sensor/SBS500A1B2C3D_00000003/SBS500A1B2C3D_00000003_online/state\",\"value_template\":\"{{ 'online' if value_json.status == 'Online' else 'offline' }}\"}],\"availability_mode\":\"all\"}",
+  "retain": true
+ },
+ {
+  "topic": "homeassistant/binary_sensor/SBS500A1B2C3D_00000003/SBS500A1B2C3D_00000003_lifeend/config",
+  "payload": "{\"device\":{\"identifiers\":[\"SBS500A1B2C3D_00000003\"],\"name\":\"Smoke Alarm(SBS500A1B2C3D_00000003)\",\"manufacturer\":\"X-SENSE\",\"model\":\"XS0B-MR\",\"sw_version\":\"v1.4.0\"},\"name\":\"End of Life\",\"unique_id\":\"SBS500A1B2C3D_00000003_lifeend\",\"state_topic\":\"homeassistant/binary_sensor/SBS500A1B2C3D_00000003/SBS500A1B2C3D_00000003_lifeend/state\",\"device_class\":\"problem\",\"payload_on\":\"EOL\",\"payload_off\":\"Normal\",\"value_template\":\"{{ value_json.status }}\",\"entity_category\":\"diagnostic\",\"qos\":1,\"retain\":true,\"availability\":[{\"topic\":\"xsense/sbs50/SBS500A1B2C3D/availability\"},{\"topic\":\"homeassistant/binary_sensor/SBS500A1B2C3D_00000003/SBS500A1B2C3D_00000003_online/state\",\"value_template\":\"{{ 'online' if value_json.status == 'Online' else 'offline' }}\"}],\"availability_mode\":\"all\"}",
+  "retain": true
+ },
+ {
+  "topic": "homeassistant/binary_sensor/SBS500A1B2C3D_00000003/SBS500A1B2C3D_00000003_smokealarm/config",
+  "payload": "{\"device\":{\"identifiers\":[\"SBS500A1B2C3D_00000003\"],\"name\":\"Smoke Alarm(SBS500A1B2C3D_00000003)\",\"manufacturer\":\"X-SENSE\",\"model\":\"XS0B-MR\",\"sw_version\":\"v1.4.0\"},\"name\":\"Smoke Status\",\"unique_id\":\"SBS500A1B2C3D_00000003_smokealarm\",\"state_topic\":\"homeassistant/binary_sensor/SBS500A1B2C3D_00000003/SBS500A1B2C3D_00000003_smokealarm/state\",\"device_class\":\"smoke\",\"payload_on\":\"Detected\",\"payload_off\":\"Cleared\",\"value_template\":\"{{ value_json.status }}\",\"qos\":1,\"retain\":true,\"availability\":[{\"topic\":\"xsense/sbs50/SBS500A1B2C3D/availability\"},{\"topic\":\"homeassistant/binary_sensor/SBS500A1B2C3D_00000003/SBS500A1B2C3D_00000003_online/state\",\"value_template\":\"{{ 'online' if value_json.status == 'Online' else 'offline' }}\"}],\"availability_mode\":\"all\"}",
+  "retain": true
+ },
+ {
+  "topic": "homeassistant/binary_sensor/SBS500A1B2C3D_00000003/SBS500A1B2C3D_00000003_smokefault/config",
+  "payload": "{\"device\":{\"identifiers\":[\"SBS500A1B2C3D_00000003\"],\"name\":\"Smoke Alarm(SBS500A1B2C3D_00000003)\",\"manufacturer\":\"X-SENSE\",\"model\":\"XS0B-MR\",\"sw_version\":\"v1.4.0\"},\"name\":\"Smoke Fault Status\",\"unique_id\":\"SBS500A1B2C3D_00000003_smokefault\",\"state_topic\":\"homeassistant/binary_sensor/SBS500A1B2C3D_00000003/SBS500A1B2C3D_00000003_smokefault/state\",\"device_class\":\"problem\",\"payload_on\":\"Fault\",\"payload_off\":\"Normal\",\"value_template\":\"{{ value_json.status }}\",\"entity_category\":\"diagnostic\",\"qos\":1,\"retain\":true,\"availability\":[{\"topic\":\"xsense/sbs50/SBS500A1B2C3D/availability\"},{\"topic\":\"homeassistant/binary_sensor/SBS500A1B2C3D_00000003/SBS500A1B2C3D_00000003_online/state\",\"value_template\":\"{{ 'online' if value_json.status == 'Online' else 'offline' }}\"}],\"availability_mode\":\"all\"}",
+  "retain": true
+ },
+ {
+  "topic": "homeassistant/binary_sensor/SBS500A1B2C3D_00000003/SBS500A1B2C3D_00000003_muted/config",
+  "payload": "{\"device\":{\"identifiers\":[\"SBS500A1B2C3D_00000003\"],\"name\":\"Smoke Alarm(SBS500A1B2C3D_00000003)\",\"manufacturer\":\"X-SENSE\",\"model\":\"XS0B-MR\",\"sw_version\":\"v1.4.0\"},\"name\":\"Mute Status\",\"unique_id\":\"SBS500A1B2C3D_00000003_muted\",\"state_topic\":\"homeassistant/binary_sensor/SBS500A1B2C3D_00000003/SBS500A1B2C3D_00000003_muted/state\",\"payload_on\":\"Muted\",\"payload_off\":\"Normal\",\"value_template\":\"{{ value_json.status }}\",\"entity_category\":\"diagnostic\",\"qos\":1,\"retain\":true,\"availability\":[{\"topic\":\"xsense/sbs50/SBS500A1B2C3D/availability\"},{\"topic\":\"homeassistant/binary_sensor/SBS500A1B2C3D_00000003/SBS500A1B2C3D_00000003_online/state\",\"value_template\":\"{{ 'online' if value_json.status == 'Online' else 'offline' }}\"}],\"availability_mode\":\"all\"}",
+  "retain": true
+ },
+ {
+  "topic": "homeassistant/button/SBS500A1B2C3D_00000003/SBS500A1B2C3D_00000003_self_test/config",
+  "payload": "{\"name\":\"Self Test\",\"icon\":\"mdi:clipboard-check-outline\",\"unique_id\":\"SBS500A1B2C3D_00000003_self_test\",\"command_topic\":\"xsense/sbs50/SBS500A1B2C3D/device/00000003/cmd\",\"payload_press\":\"PRESS\",\"command_template\":\"{\\\"requestId\\\":\\\"ha-{{ now().strftime('%Y%m%d%H%M%S%f') }}\\\",\\\"cmd\\\":\\\"self_test\\\",\\\"params\\\":{}}\",\"entity_category\":\"config\",\"visible_by_default\":false,\"qos\":1,\"retain\":false,\"availability\":[{\"topic\":\"xsense/sbs50/SBS500A1B2C3D/availability\"},{\"topic\":\"homeassistant/binary_sensor/SBS500A1B2C3D_00000003/SBS500A1B2C3D_00000003_online/state\",\"value_template\":\"{{ 'online' if value_json.status == 'Online' else 'offline' }}\"}],\"availability_mode\":\"all\",\"device\":{\"identifiers\":[\"SBS500A1B2C3D_00000003\"],\"name\":\"Smoke Alarm(SBS500A1B2C3D_00000003)\",\"manufacturer\":\"X-SENSE\",\"model\":\"XS0B-MR\",\"sw_version\":\"v1.4.0\"}}",
+  "retain": true
+ },
+ {
+  "topic": "homeassistant/binary_sensor/SBS500A1B2C3D_00000003/SBS500A1B2C3D_00000003_test_problem/config",
+  "payload": "{\"name\":\"Self Test Status\",\"unique_id\":\"SBS500A1B2C3D_00000003_test_problem\",\"state_topic\":\"xsense/sbs50/SBS500A1B2C3D_00000003/self_test/state\",\"device_class\":\"problem\",\"payload_on\":\"ON\",\"payload_off\":\"OFF\",\"value_template\":\"{{ 'ON' if value_json.problem else 'OFF' }}\",\"json_attributes_topic\":\"xsense/sbs50/SBS500A1B2C3D_00000003/self_test/state\",\"json_attributes_template\":\"{{ value_json | tojson }}\",\"entity_category\":\"diagnostic\",\"qos\":1,\"availability\":[{\"topic\":\"xsense/sbs50/SBS500A1B2C3D/availability\"},{\"topic\":\"homeassistant/binary_sensor/SBS500A1B2C3D_00000003/SBS500A1B2C3D_00000003_online/state\",\"value_template\":\"{{ 'online' if value_json.status == 'Online' else 'offline' }}\"}],\"availability_mode\":\"all\",\"device\":{\"identifiers\":[\"SBS500A1B2C3D_00000003\"],\"name\":\"Smoke Alarm(SBS500A1B2C3D_00000003)\",\"manufacturer\":\"X-SENSE\",\"model\":\"XS0B-MR\"}}",
+  "retain": true
+ },
+ {
+  "topic": "homeassistant/button/SBS500A1B2C3D_00000003/SBS500A1B2C3D_00000003_mute/config",
+  "payload": "{\"name\":\"Mute\",\"icon\":\"mdi:volume-off\",\"unique_id\":\"SBS500A1B2C3D_00000003_mute\",\"command_topic\":\"xsense/sbs50/SBS500A1B2C3D/device/00000003/cmd\",\"payload_press\":\"PRESS\",\"command_template\":\"{\\\"requestId\\\":\\\"ha-{{ now().strftime('%Y%m%d%H%M%S%f') }}\\\",\\\"cmd\\\":\\\"mute\\\",\\\"params\\\":{}}\",\"entity_category\":\"config\",\"visible_by_default\":false,\"qos\":1,\"retain\":false,\"availability\":[{\"topic\":\"xsense/sbs50/SBS500A1B2C3D/availability\"},{\"topic\":\"homeassistant/binary_sensor/SBS500A1B2C3D_00000003/SBS500A1B2C3D_00000003_online/state\",\"value_template\":\"{{ 'online' if value_json.status == 'Online' else 'offline' }}\"}],\"availability_mode\":\"all\",\"device\":{\"identifiers\":[\"SBS500A1B2C3D_00000003\"],\"name\":\"Smoke Alarm(SBS500A1B2C3D_00000003)\",\"manufacturer\":\"X-SENSE\",\"model\":\"XS0B-MR\",\"sw_version\":\"v1.4.0\"}}",
+  "retain": true
+ },
+ {
+  "topic": "homeassistant/binary_sensor/SBS500A1B2C3D_00000001/SBS500A1B2C3D_00000001_online/state",
+  "payload": "{\n\t\"status\":\t\"Online\"\n}",
+  "retain": true
+ },
+ {
+  "topic": "homeassistant/binary_sensor/SBS500A1B2C3D_00000001/SBS500A1B2C3D_00000001_battery/state",
+  "payload": "{\n\t\"status\":\t\"Normal\"\n}",
+  "retain": true
+ },
+ {
+  "topic": "homeassistant/binary_sensor/SBS500A1B2C3D_00000001/SBS500A1B2C3D_00000001_lifeend/state",
+  "payload": "{\n\t\"status\":\t\"Normal\"\n}",
+  "retain": true
+ },
+ {
+  "topic": "homeassistant/binary_sensor/SBS500A1B2C3D_00000001/SBS500A1B2C3D_00000001_coalarm/state",
+  "payload": "{\n\t\"status\":\t\"Cleared\"\n}",
+  "retain": true
+ },
+ {
+  "topic": "homeassistant/binary_sensor/SBS500A1B2C3D_00000001/SBS500A1B2C3D_00000001_cofault/state",
+  "payload": "{\n\t\"status\":\t\"Normal\"\n}",
+  "retain": true
+ },
+ {
+  "topic": "homeassistant/sensor/SBS500A1B2C3D_00000001/SBS500A1B2C3D_00000001_co_ppm/state",
+  "payload": "0",
+  "retain": true
+ },
+ {
+  "topic": "homeassistant/binary_sensor/SBS500A1B2C3D_00000001/SBS500A1B2C3D_00000001_muted/state",
+  "payload": "{\n\t\"status\":\t\"Normal\"\n}",
+  "retain": true
+ },
+ {
+  "topic": "homeassistant/binary_sensor/SBS500A1B2C3D_00000003/SBS500A1B2C3D_00000003_online/state",
+  "payload": "{\n\t\"status\":\t\"Online\"\n}",
+  "retain": true
+ },
+ {
+  "topic": "homeassistant/binary_sensor/SBS500A1B2C3D_00000003/SBS500A1B2C3D_00000003_battery/state",
+  "payload": "{\n\t\"status\":\t\"Normal\"\n}",
+  "retain": true
+ },
+ {
+  "topic": "homeassistant/binary_sensor/SBS500A1B2C3D_00000003/SBS500A1B2C3D_00000003_lifeend/state",
+  "payload": "{\n\t\"status\":\t\"Normal\"\n}",
+  "retain": true
+ },
+ {
+  "topic": "homeassistant/binary_sensor/SBS500A1B2C3D_00000003/SBS500A1B2C3D_00000003_smokealarm/state",
+  "payload": "{\n\t\"status\":\t\"Cleared\"\n}",
+  "retain": true
+ },
+ {
+  "topic": "homeassistant/binary_sensor/SBS500A1B2C3D_00000003/SBS500A1B2C3D_00000003_smokefault/state",
+  "payload": "{\n\t\"status\":\t\"Normal\"\n}",
+  "retain": true
+ },
+ {
+  "topic": "homeassistant/binary_sensor/SBS500A1B2C3D_00000003/SBS500A1B2C3D_00000003_muted/state",
+  "payload": "{\n\t\"status\":\t\"Normal\"\n}",
+  "retain": true
+ },
+ {
+  "topic": "homeassistant/binary_sensor/SBS500A1B2C3D/SBS500A1B2C3D_online/config",
+  "payload": "{\"name\":\"Online Status\",\"unique_id\":\"SBS500A1B2C3D_online\",\"state_topic\":\"xsense/sbs50/SBS500A1B2C3D/availability\",\"device_class\":\"connectivity\",\"entity_category\":\"diagnostic\",\"payload_on\":\"online\",\"payload_off\":\"offline\",\"qos\":1,\"retain\":true,\"device\":{\"identifiers\":[\"SBS500A1B2C3D\"],\"name\":\"SBS50 Base Station(SBS500A1B2C3D)\",\"manufacturer\":\"X-SENSE\",\"model\":\"SBS50\"}}",
+  "retain": true
+ },
+ {
+  "topic": "homeassistant/alarm_control_panel/SBS500A1B2C3D/SBS500A1B2C3D_security/config",
+  "payload": "",
+  "retain": true
+ },
+ {
+  "topic": "homeassistant/button/SBS500A1B2C3D/SBS500A1B2C3D_panic_alarm/config",
+  "payload": "",
+  "retain": true
+ },
+ {
+  "topic": "homeassistant/siren/SBS500A1B2C3D/SBS500A1B2C3D_fire_drill/config",
+  "payload": "{\"name\":\"Fire Drill\",\"unique_id\":\"SBS500A1B2C3D_fire_drill\",\"command_topic\":\"xsense/sbs50/SBS500A1B2C3D/station/cmd\",\"state_topic\":\"xsense/sbs50/SBS500A1B2C3D/fire_drill/state\",\"command_template\":\"{\\\"requestId\\\":\\\"ha-{{now().strftime('%Y%m%d%H%M%S%f')}}\\\",\\\"cmd\\\":\\\"fire_drill\\\",\\\"params\\\":{\\\"action\\\":\\\"{{'start' if value=='ON' else 'stop'}}\\\"{% if value=='ON' %},\\\"alarmType\\\":\\\"{{tone|default('smoke',true)}}\\\"{% endif %}}}\",\"available_tones\":[\"smoke\",\"co\"],\"support_duration\":false,\"support_volume_set\":false,\"entity_category\":\"config\",\"qos\":1,\"availability\":[{\"topic\":\"xsense/sbs50/SBS500A1B2C3D/availability\"},{\"topic\":\"xsense/sbs50/SBS500A1B2C3D/fire_drill/availability\"}],\"availability_mode\":\"all\",\"device\":{\"identifiers\":[\"SBS500A1B2C3D\"]}}",
+  "retain": true
+ },
+ {
+  "topic": "homeassistant/select/SBS500A1B2C3D/SBS500A1B2C3D_fire_drill_duration/config",
+  "payload": "{\"name\":\"Fire Drill Duration\",\"unique_id\":\"SBS500A1B2C3D_fire_drill_duration\",\"command_topic\":\"xsense/sbs50/SBS500A1B2C3D/station/cmd\",\"state_topic\":\"xsense/sbs50/SBS500A1B2C3D/fire_drill/duration/state\",\"command_template\":\"{\\\"requestId\\\":\\\"ha-{{now().strftime('%Y%m%d%H%M%S%f')}}\\\",\\\"cmd\\\":\\\"fire_drill_duration\\\",\\\"params\\\":{\\\"durationS\\\":{{{'30 sec':30,'60 sec':60,'90 sec':90,'2 min':120,'5 min':300}[value]}}}}\",\"options\":[\"30 sec\",\"60 sec\",\"90 sec\",\"2 min\",\"5 min\"],\"entity_category\":\"config\",\"qos\":1,\"availability\":[{\"topic\":\"xsense/sbs50/SBS500A1B2C3D/availability\"},{\"topic\":\"xsense/sbs50/SBS500A1B2C3D/fire_drill/availability\"}],\"availability_mode\":\"all\",\"device\":{\"identifiers\":[\"SBS500A1B2C3D\"]}}",
+  "retain": true
+ },
+ {
+  "topic": "homeassistant/sensor/SBS500A1B2C3D/SBS500A1B2C3D_ip_address/config",
+  "payload": "{\"device\":{\"identifiers\":\"SBS500A1B2C3D\"},\"name\":\"IP Address\",\"unique_id\":\"SBS500A1B2C3D_ip_address\",\"state_topic\":\"xsense/sbs50/SBS500A1B2C3D/network/state\",\"availability\":[{\"topic\":\"xsense/sbs50/SBS500A1B2C3D/availability\"},{\"topic\":\"xsense/sbs50/SBS500A1B2C3D/network/state\",\"value_template\":\"{{ 'online' if value_json.valid else 'offline' }}\"}],\"availability_mode\":\"all\",\"value_template\":\"{{ value_json.ip_address | default(none) }}\",\"entity_category\":\"diagnostic\",\"qos\":1}",
+  "retain": true
+ },
+ {
+  "topic": "homeassistant/sensor/SBS500A1B2C3D/SBS500A1B2C3D_wifi_ssid/config",
+  "payload": "{\"device\":{\"identifiers\":\"SBS500A1B2C3D\"},\"name\":\"Wi-Fi SSID\",\"unique_id\":\"SBS500A1B2C3D_wifi_ssid\",\"state_topic\":\"xsense/sbs50/SBS500A1B2C3D/network/state\",\"availability\":[{\"topic\":\"xsense/sbs50/SBS500A1B2C3D/availability\"},{\"topic\":\"xsense/sbs50/SBS500A1B2C3D/network/state\",\"value_template\":\"{{ 'online' if value_json.valid else 'offline' }}\"}],\"availability_mode\":\"all\",\"value_template\":\"{{ value_json.wifi_ssid | default(none) }}\",\"entity_category\":\"diagnostic\",\"qos\":1}",
+  "retain": true
+ },
+ {
+  "topic": "homeassistant/sensor/SBS500A1B2C3D/SBS500A1B2C3D_wifi_rssi/config",
+  "payload": "{\"device\":{\"identifiers\":\"SBS500A1B2C3D\"},\"name\":\"Wi-Fi Signal Strength\",\"unique_id\":\"SBS500A1B2C3D_wifi_rssi\",\"state_topic\":\"xsense/sbs50/SBS500A1B2C3D/network/state\",\"availability\":[{\"topic\":\"xsense/sbs50/SBS500A1B2C3D/availability\"},{\"topic\":\"xsense/sbs50/SBS500A1B2C3D/network/state\",\"value_template\":\"{{ 'online' if value_json.valid else 'offline' }}\"}],\"availability_mode\":\"all\",\"value_template\":\"{{ value_json.wifi_rssi | default(none) }}\",\"entity_category\":\"diagnostic\",\"qos\":1,\"device_class\":\"signal_strength\",\"unit_of_measurement\":\"dBm\",\"state_class\":\"measurement\"}",
+  "retain": true
+ },
+ {
+  "topic": "xsense/sbs50/SBS500A1B2C3D/station/cmd",
+  "payload": "",
+  "retain": true
+ },
+ {
+  "topic": "xsense/sbs50/SBS500A1B2C3D/device/00000001/cmd",
+  "payload": "",
+  "retain": true
+ },
+ {
+  "topic": "xsense/sbs50/SBS500A1B2C3D/device/00000002/cmd",
+  "payload": "",
+  "retain": true
+ },
+ {
+  "topic": "xsense/sbs50/SBS500A1B2C3D/device/00000003/cmd",
+  "payload": "",
+  "retain": true
+ },
+ {
+  "topic": "xsense/sbs50/SBS500A1B2C3D/device/00000004/cmd",
+  "payload": "",
+  "retain": true
+ },
+ {
+  "topic": "xsense/sbs50/SBS500A1B2C3D/device/00000005/cmd",
+  "payload": "",
+  "retain": true
+ },
+ {
+  "topic": "xsense/sbs50/SBS500A1B2C3D/device/00000006/cmd",
+  "payload": "",
+  "retain": true
+ },
+ {
+  "topic": "xsense/sbs50/SBS500A1B2C3D/device/00000007/cmd",
+  "payload": "",
+  "retain": true
+ },
+ {
+  "topic": "xsense/sbs50/SBS500A1B2C3D/fire_drill/availability",
+  "payload": "online",
+  "retain": true
+ },
+ {
+  "topic": "xsense/sbs50/SBS500A1B2C3D/fire_drill/duration/state",
+  "payload": "30 sec",
+  "retain": true
+ },
+ {
+  "topic": "xsense/sbs50/SBS500A1B2C3D/fire_drill/state",
+  "payload": "{\"state\":\"OFF\",\"tone\":\"smoke\",\"stopReason\":\"none\"}",
+  "retain": true
+ },
+ {
+  "topic": "xsense/sbs50/SBS500A1B2C3D/security_mode/state",
+  "payload": "disarmed",
+  "retain": true
+ },
+ {
+  "topic": "xsense/sbs50/SBS500A1B2C3D/network/state",
+  "payload": "{\"valid\":true,\"ip_address\":\"192.168.1.20\",\"wifi_ssid\":\"MyWifi\",\"wifi_rssi\":-69}",
+  "retain": true
+ }
+]

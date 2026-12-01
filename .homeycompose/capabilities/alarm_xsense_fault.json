@@ -1,0 +1,19 @@
+{
+  "type": "boolean",
+  "title": {
+    "en": "Fault",
+    "nl": "Storing"
+  },
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "insights": true,
+  "insightsTitleTrue": {
+    "en": "Fault detected",
+    "nl": "Storing gedetecteerd"
+  },
+  "insightsTitleFalse": {
+    "en": "Fault cleared",
+    "nl": "Storing opgelost"
+  }
+}

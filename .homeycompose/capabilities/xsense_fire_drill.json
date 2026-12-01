@@ -1,0 +1,10 @@
+{
+  "type": "boolean",
+  "title": { "en": "Fire drill", "nl": "Brandoefening" },
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "insights": true,
+  "insightsTitleTrue": { "en": "Fire drill started", "nl": "Brandoefening gestart" },
+  "insightsTitleFalse": { "en": "Fire drill stopped", "nl": "Brandoefening gestopt" }
+}

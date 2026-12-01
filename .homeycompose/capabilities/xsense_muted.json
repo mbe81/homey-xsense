@@ -1,0 +1,10 @@
+{
+  "type": "boolean",
+  "title": { "en": "Muted", "nl": "Gedempt" },
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "insights": true,
+  "insightsTitleTrue": { "en": "Muted", "nl": "Gedempt" },
+  "insightsTitleFalse": { "en": "Unmuted", "nl": "Niet gedempt" }
+}

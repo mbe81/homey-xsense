@@ -1,0 +1,13 @@
+{
+  "title": {
+    "en": "A fire drill stopped",
+    "nl": "Een brandoefening is gestopt"
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=xsense&capabilities=xsense_fire_drill"
+    }
+  ]
+}

@@ -1,0 +1,533 @@
+{
+  "_comment": "This file is generated. Please edit .homeycompose/app.json instead.",
+  "id": "nl.mbe81.xsense",
+  "version": "0.2.0",
+  "compatibility": ">=12.2.0",
+  "sdk": 3,
+  "platforms": [
+    "local"
+  ],
+  "name": {
+    "en": "X-Sense Local",
+    "nl": "X-Sense Lokaal"
+  },
+  "description": {
+    "en": "Smoke and CO alarms, without the cloud",
+    "nl": "Rook- en CO-melders, zonder cloud"
+  },
+  "category": [
+    "security"
+  ],
+  "tags": {
+    "en": [
+      "x-sense",
+      "xsense",
+      "smoke",
+      "smoke detector",
+      "carbon monoxide",
+      "co",
+      "heat",
+      "fire alarm",
+      "local",
+      "mqtt"
+    ],
+    "nl": [
+      "x-sense",
+      "xsense",
+      "rookmelder",
+      "koolmonoxide",
+      "co-melder",
+      "hittemelder",
+      "brandalarm",
+      "lokaal",
+      "mqtt"
+    ]
+  },
+  "permissions": [],
+  "brandColor": "#D70010",
+  "images": {
+    "small": "/assets/images/small.png",
+    "large": "/assets/images/large.png",
+    "xlarge": "/assets/images/xlarge.png"
+  },
+  "author": {
+    "name": "mbe81",
+    "email": "marcel@vandenberg.me"
+  },
+  "support": "https://github.com/mbe81/homey-xsense/issues",
+  "source": "https://github.com/mbe81/homey-xsense",
+  "bugs": {
+    "url": "https://github.com/mbe81/homey-xsense/issues"
+  },
+  "api": {
+    "getStatus": {
+      "method": "GET",
+      "path": "/status"
+    },
+    "requestUpdate": {
+      "method": "POST",
+      "path": "/refresh"
+    }
+  },
+  "flow": {
+    "triggers": [
+      {
+        "title": {
+          "en": "End of life was reached",
+          "nl": "Einde levensduur is bereikt"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=xsense&capabilities=alarm_xsense_end_of_life"
+          }
+        ],
+        "id": "end_of_life_detected"
+      },
+      {
+        "title": {
+          "en": "A fault was detected",
+          "nl": "Er is een storing gedetecteerd"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=xsense&capabilities=alarm_xsense_fault"
+          }
+        ],
+        "id": "fault_detected"
+      },
+      {
+        "title": {
+          "en": "A fire drill started",
+          "nl": "Een brandoefening is gestart"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=xsense&capabilities=xsense_fire_drill"
+          }
+        ],
+        "id": "fire_drill_started"
+      },
+      {
+        "title": {
+          "en": "A fire drill stopped",
+          "nl": "Een brandoefening is gestopt"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=xsense&capabilities=xsense_fire_drill"
+          }
+        ],
+        "id": "fire_drill_stopped"
+      },
+      {
+        "title": {
+          "en": "The alarm was muted",
+          "nl": "Het alarm is gedempt"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=xsense&capabilities=xsense_muted"
+          }
+        ],
+        "id": "muted"
+      },
+      {
+        "title": {
+          "en": "A self test completed",
+          "nl": "Een zelftest is afgerond"
+        },
+        "tokens": [
+          {
+            "name": "passed",
+            "type": "boolean",
+            "title": {
+              "en": "Passed",
+              "nl": "Geslaagd"
+            },
+            "example": true
+          },
+          {
+            "name": "reason",
+            "type": "string",
+            "title": {
+              "en": "Reason",
+              "nl": "Reden"
+            },
+            "example": "none"
+          },
+          {
+            "name": "low_battery",
+            "type": "boolean",
+            "title": {
+              "en": "Low battery",
+              "nl": "Batterij bijna leeg"
+            },
+            "example": false
+          },
+          {
+            "name": "fault",
+            "type": "boolean",
+            "title": {
+              "en": "Fault",
+              "nl": "Storing"
+            },
+            "example": false
+          },
+          {
+            "name": "end_of_life",
+            "type": "boolean",
+            "title": {
+              "en": "End of life",
+              "nl": "Einde levensduur"
+            },
+            "example": false
+          }
+        ],
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=xsense&capabilities=alarm_battery"
+          }
+        ],
+        "id": "self_test_completed"
+      }
+    ],
+    "conditions": [
+      {
+        "title": {
+          "en": "The alarm !{{is|is not}} muted",
+          "nl": "Het alarm !{{is|is niet}} gedempt"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=xsense&capabilities=xsense_muted"
+          }
+        ],
+        "id": "is_muted"
+      }
+    ],
+    "actions": [
+      {
+        "title": {
+          "en": "Start a fire drill",
+          "nl": "Start een brandoefening"
+        },
+        "titleFormatted": {
+          "en": "Start a fire drill with [[tone]] sound for [[duration]]",
+          "nl": "Start een brandoefening met [[tone]]geluid gedurende [[duration]]"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=xsense&capabilities=xsense_fire_drill"
+          },
+          {
+            "name": "tone",
+            "type": "dropdown",
+            "values": [
+              {
+                "id": "smoke",
+                "label": {
+                  "en": "smoke",
+                  "nl": "rook"
+                }
+              },
+              {
+                "id": "co",
+                "label": {
+                  "en": "CO",
+                  "nl": "CO-"
+                }
+              }
+            ],
+            "title": {
+              "en": "Alarm sound",
+              "nl": "Alarmgeluid"
+            }
+          },
+          {
+            "name": "duration",
+            "type": "dropdown",
+            "values": [
+              {
+                "id": "30",
+                "label": {
+                  "en": "30 seconds",
+                  "nl": "30 seconden"
+                }
+              },
+              {
+                "id": "60",
+                "label": {
+                  "en": "60 seconds",
+                  "nl": "60 seconden"
+                }
+              },
+              {
+                "id": "90",
+                "label": {
+                  "en": "90 seconds",
+                  "nl": "90 seconden"
+                }
+              },
+              {
+                "id": "120",
+                "label": {
+                  "en": "2 minutes",
+                  "nl": "2 minuten"
+                }
+              },
+              {
+                "id": "300",
+                "label": {
+                  "en": "5 minutes",
+                  "nl": "5 minuten"
+                }
+              }
+            ],
+            "title": {
+              "en": "Duration",
+              "nl": "Duur"
+            }
+          }
+        ],
+        "id": "fire_drill_start"
+      },
+      {
+        "title": {
+          "en": "Stop the fire drill",
+          "nl": "Stop de brandoefening"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=xsense&capabilities=xsense_fire_drill"
+          }
+        ],
+        "id": "fire_drill_stop"
+      },
+      {
+        "title": {
+          "en": "Mute the alarm",
+          "nl": "Demp het alarm"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=xsense&capabilities=xsense_muted"
+          }
+        ],
+        "id": "mute"
+      },
+      {
+        "title": {
+          "en": "Run a self test",
+          "nl": "Voer een zelftest uit"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=xsense&capabilities=alarm_battery"
+          }
+        ],
+        "id": "self_test"
+      }
+    ]
+  },
+  "drivers": [
+    {
+      "name": {
+        "en": "X-Sense device",
+        "nl": "X-Sense apparaat"
+      },
+      "class": "sensor",
+      "capabilities": [],
+      "platforms": [
+        "local"
+      ],
+      "connectivity": [
+        "lan"
+      ],
+      "pair": [
+        {
+          "id": "connect"
+        },
+        {
+          "id": "list_devices",
+          "template": "list_devices",
+          "navigation": {
+            "prev": "connect",
+            "next": "add_devices"
+          }
+        },
+        {
+          "id": "add_devices",
+          "template": "add_devices"
+        }
+      ],
+      "settings": [
+        {
+          "type": "group",
+          "label": {
+            "en": "Device information",
+            "nl": "Apparaatinformatie"
+          },
+          "children": [
+            {
+              "id": "info_model",
+              "type": "label",
+              "label": {
+                "en": "Model",
+                "nl": "Model"
+              },
+              "value": ""
+            },
+            {
+              "id": "info_firmware",
+              "type": "label",
+              "label": {
+                "en": "Firmware",
+                "nl": "Firmware"
+              },
+              "value": ""
+            },
+            {
+              "id": "info_serial",
+              "type": "label",
+              "label": {
+                "en": "Serial number",
+                "nl": "Serienummer"
+              },
+              "value": ""
+            },
+            {
+              "id": "info_station",
+              "type": "label",
+              "label": {
+                "en": "Base station",
+                "nl": "Basisstation"
+              },
+              "value": ""
+            }
+          ]
+        }
+      ],
+      "images": {
+        "small": "/drivers/xsense/assets/images/small.png",
+        "large": "/drivers/xsense/assets/images/large.png",
+        "xlarge": "/drivers/xsense/assets/images/xlarge.png"
+      },
+      "id": "xsense"
+    }
+  ],
+  "capabilities": {
+    "alarm_xsense_end_of_life": {
+      "type": "boolean",
+      "title": {
+        "en": "End of life",
+        "nl": "Einde levensduur"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "insights": true,
+      "insightsTitleTrue": {
+        "en": "End of life reached",
+        "nl": "Einde levensduur bereikt"
+      },
+      "insightsTitleFalse": {
+        "en": "End of life cleared",
+        "nl": "Einde levensduur opgeheven"
+      }
+    },
+    "alarm_xsense_fault": {
+      "type": "boolean",
+      "title": {
+        "en": "Fault",
+        "nl": "Storing"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "insights": true,
+      "insightsTitleTrue": {
+        "en": "Fault detected",
+        "nl": "Storing gedetecteerd"
+      },
+      "insightsTitleFalse": {
+        "en": "Fault cleared",
+        "nl": "Storing opgelost"
+      }
+    },
+    "measure_xsense_wifi_rssi": {
+      "type": "number",
+      "title": {
+        "en": "Wi-Fi signal",
+        "nl": "Wifi-signaal"
+      },
+      "units": {
+        "en": "dBm"
+      },
+      "decimals": 0,
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "insights": true
+    },
+    "xsense_fire_drill": {
+      "type": "boolean",
+      "title": {
+        "en": "Fire drill",
+        "nl": "Brandoefening"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "insights": true,
+      "insightsTitleTrue": {
+        "en": "Fire drill started",
+        "nl": "Brandoefening gestart"
+      },
+      "insightsTitleFalse": {
+        "en": "Fire drill stopped",
+        "nl": "Brandoefening gestopt"
+      }
+    },
+    "xsense_muted": {
+      "type": "boolean",
+      "title": {
+        "en": "Muted",
+        "nl": "Gedempt"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "insights": true,
+      "insightsTitleTrue": {
+        "en": "Muted",
+        "nl": "Gedempt"
+      },
+      "insightsTitleFalse": {
+        "en": "Unmuted",
+        "nl": "Niet gedempt"
+      }
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "title": {
+    "en": "Run a self test",
+    "nl": "Voer een zelftest uit"
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=xsense&capabilities=alarm_battery"
+    }
+  ]
+}

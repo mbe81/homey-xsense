@@ -1,0 +1,30 @@
+# Dependencies
+node_modules/
+
+# Local notes (not published)
+docs/
+
+# Homey build output
+.homeybuild/
+
+# Secrets / local config
+.env
+.env.*
+env.json
+
+# Logs (incl. xsense-capture*.log — may contain real device IDs)
+*.log
+npm-debug.log*
+
+# Test coverage
+.nyc_output/
+coverage/
+
+# Editors / IDEs
+*.swp
+.idea/
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db

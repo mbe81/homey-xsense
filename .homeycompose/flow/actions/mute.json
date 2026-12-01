@@ -1,0 +1,13 @@
+{
+  "title": {
+    "en": "Mute the alarm",
+    "nl": "Demp het alarm"
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=xsense&capabilities=xsense_muted"
+    }
+  ]
+}

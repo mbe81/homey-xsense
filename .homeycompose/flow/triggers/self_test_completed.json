@@ -1,0 +1,60 @@
+{
+  "title": {
+    "en": "A self test completed",
+    "nl": "Een zelftest is afgerond"
+  },
+  "tokens": [
+    {
+      "name": "passed",
+      "type": "boolean",
+      "title": {
+        "en": "Passed",
+        "nl": "Geslaagd"
+      },
+      "example": true
+    },
+    {
+      "name": "reason",
+      "type": "string",
+      "title": {
+        "en": "Reason",
+        "nl": "Reden"
+      },
+      "example": "none"
+    },
+    {
+      "name": "low_battery",
+      "type": "boolean",
+      "title": {
+        "en": "Low battery",
+        "nl": "Batterij bijna leeg"
+      },
+      "example": false
+    },
+    {
+      "name": "fault",
+      "type": "boolean",
+      "title": {
+        "en": "Fault",
+        "nl": "Storing"
+      },
+      "example": false
+    },
+    {
+      "name": "end_of_life",
+      "type": "boolean",
+      "title": {
+        "en": "End of life",
+        "nl": "Einde levensduur"
+      },
+      "example": false
+    }
+  ],
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=xsense&capabilities=alarm_battery"
+    }
+  ]
+}

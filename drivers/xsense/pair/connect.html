@@ -1,0 +1,218 @@
+<style>
+  .xs-intro { margin-bottom: 1em; opacity: .85; }
+  .xs-steps { margin: 0 0 1em 1.2em; padding: 0; }
+  .xs-steps li { margin-bottom: .4em; }
+  .xs-table { width: 100%; border-collapse: collapse; margin: .5em 0 .25em; }
+  .xs-table td { padding: 6px 4px; border-bottom: 1px solid rgba(128,128,128,.2); }
+  .xs-table td:first-child { width: 40%; opacity: .75; }
+  .xs-value { font-family: ui-monospace, Menlo, monospace; font-weight: 600; user-select: all; -webkit-user-select: all; word-break: break-all; }
+  .xs-copy-password { margin: .5em 0 .25em; }
+  .xs-copied { border-color: #15803d !important; color: #15803d !important; }
+  .xs-hint { font-size: 13px; opacity: .7; }
+  .xs-status { margin: 1em 0; padding: 10px 12px; border-radius: 8px; background: rgba(128,128,128,.12); }
+  .xs-ok { color: #15803d; font-weight: 600; }
+  .xs-bad { color: #b91c1c; font-weight: 600; }
+  .xs-spinner { display: inline-block; width: 12px; height: 12px; margin-right: 6px; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: xs-spin 1s linear infinite; vertical-align: -1px; }
+  @keyframes xs-spin { to { transform: rotate(360deg); } }
+</style>
+
+<div id="xs-loading" style="text-align:center; padding: 2em 0;"><span class="xs-spinner"></span></div>
+<div id="xs-content" style="display:none">
+<p class="xs-intro" data-i18n="pair.connect.intro"></p>
+<ol class="xs-steps">
+  <li data-i18n="pair.connect.step1"></li>
+  <li data-i18n="pair.connect.step2"></li>
+</ol>
+
+<table class="xs-table">
+  <tr><td data-i18n="pair.connect.address"></td><td class="xs-value" id="xs-address">…</td></tr>
+  <tr><td data-i18n="pair.connect.port"></td><td class="xs-value" id="xs-port">…</td></tr>
+  <tr><td data-i18n="pair.connect.username"></td><td class="xs-value" id="xs-username">…</td></tr>
+  <tr><td data-i18n="pair.connect.password"></td><td class="xs-value" id="xs-password">…</td></tr>
+</table>
+<button type="button" class="homey-button-secondary-full xs-copy-password" id="xs-copy-password" data-copy="xs-password" data-i18n="pair.connect.copy_password"></button>
+<p class="xs-hint"><span data-i18n="pair.connect.address_hint"></span> <span data-i18n="pair.connect.settings_hint"></span></p>
+
+<div class="xs-status" id="xs-status"></div>
+
+<div id="xs-port-form" style="display:none">
+  <div class="homey-form-group">
+    <label class="homey-form-label" for="xs-port-input" data-i18n="pair.connect.other_port"></label>
+    <input class="homey-form-input" id="xs-port-input" type="number" min="1" max="65535" placeholder="1884" />
+  </div>
+  <button class="homey-button-secondary-full" id="xs-port-save" data-i18n="pair.connect.use_port"></button>
+</div>
+
+<button class="homey-button-primary-full" id="xs-continue" style="display:none" data-i18n="pair.connect.continue"></button>
+<button type="button" class="homey-button-secondary-full" id="xs-refresh" style="display:none; margin-top: .5em;" data-i18n="pair.connect.refresh"></button>
+
+</div>
+
+<script type="text/javascript">
+  (function () {
+    Homey.setTitle(Homey.__('pair.connect.title'));
+
+    var statusEl = document.getElementById('xs-status');
+    var continueEl = document.getElementById('xs-continue');
+    var portForm = document.getElementById('xs-port-form');
+    var refreshEl = document.getElementById('xs-refresh');
+    var timer = null;
+
+    function text(id, value) {
+      document.getElementById(id).textContent = value == null ? '' : String(value);
+    }
+
+    function line(cls, message, spinner) {
+      var p = document.createElement('div');
+      if (cls) p.className = cls;
+      if (spinner) {
+        var s = document.createElement('span');
+        s.className = 'xs-spinner';
+        p.appendChild(s);
+      }
+      p.appendChild(document.createTextNode(message));
+      return p;
+    }
+
+    function render(c) {
+      text('xs-address', c.address || '?');
+      text('xs-port', c.port);
+      text('xs-username', c.username);
+      text('xs-password', c.password);
+
+      statusEl.innerHTML = '';
+      portForm.style.display = c.listening ? 'none' : '';
+      var portInput = document.getElementById('xs-port-input');
+      if (!c.listening && !portInput.value) portInput.value = Number(c.port) + 1;
+      refreshEl.style.display = c.stations.length ? '' : 'none';
+      if (!c.listening) {
+        statusEl.appendChild(line('xs-bad', Homey.__('pair.connect.not_running') + (c.lastError ? ' ' + c.lastError : '')));
+        if (c.retryAt) {
+          var secs = Math.max(0, Math.round((new Date(c.retryAt).getTime() - Date.now()) / 1000));
+          statusEl.appendChild(line('', Homey.__('pair.connect.retrying', { seconds: secs }), true));
+        }
+        continueEl.style.display = 'none';
+        return;
+      }
+      if (!c.stations.length) {
+        if (c.autoPortFrom) {
+          statusEl.appendChild(line('', Homey.__('pair.connect.auto_port', { from: c.autoPortFrom, port: c.port })));
+        }
+        if (c.authFailed) statusEl.appendChild(line('xs-bad', Homey.__('pair.connect.auth_failed')));
+        statusEl.appendChild(line('', Homey.__('pair.connect.waiting'), true));
+        continueEl.style.display = 'none';
+        return;
+      }
+
+      var names = c.stations.map(function (s) { return s.name || s.clientId; }).join(', ');
+      statusEl.appendChild(line('xs-ok', Homey.__('pair.connect.connected') + ' ' + names));
+
+      if (c.found > 0) {
+        statusEl.appendChild(line('xs-ok', c.found === 1
+          ? Homey.__('pair.connect.found_one')
+          : Homey.__('pair.connect.found', { count: c.found })));
+        continueEl.style.display = '';
+      } else if (c.discovered === 0 || c.updating) {
+        statusEl.appendChild(line('', Homey.__('pair.connect.receiving', { count: c.discovered }), true));
+        continueEl.style.display = 'none';
+      } else {
+        statusEl.appendChild(line('', Homey.__('pair.connect.none_of_type')));
+        continueEl.style.display = 'none';
+      }
+    }
+
+    function poll() {
+      Homey.emit('connection').then(render).catch(function (err) {
+        statusEl.innerHTML = '';
+        statusEl.appendChild(line('xs-bad', err && err.message ? err.message : String(err)));
+      }).then(function () {
+        timer = setTimeout(poll, 2000);
+      });
+    }
+
+    document.getElementById('xs-port-save').addEventListener('click', function () {
+      var port = parseInt(document.getElementById('xs-port-input').value, 10);
+      Homey.emit('set_port', port).then(function () {
+        clearTimeout(timer);
+        setTimeout(poll, 1500); // give the broker a moment to start
+      }).catch(function (err) {
+        Homey.alert(err && err.message ? err.message : String(err));
+      });
+    });
+
+    // Copy a value. navigator.clipboard is not always allowed inside the
+    // pairing view, so fall back to a temporary textarea + execCommand.
+    function copyText(value) {
+      if (navigator.clipboard && window.isSecureContext) {
+        return navigator.clipboard.writeText(value).catch(function () { return legacyCopy(value); });
+      }
+      return legacyCopy(value);
+    }
+
+    function legacyCopy(value) {
+      return new Promise(function (resolve, reject) {
+        var ta = document.createElement('textarea');
+        ta.value = value;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '-1000px';
+        document.body.appendChild(ta);
+        ta.select();
+        ta.setSelectionRange(0, value.length); // iOS
+        var ok = false;
+        try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+        document.body.removeChild(ta);
+        if (ok) resolve(); else reject(new Error('copy failed'));
+      });
+    }
+
+    Array.prototype.forEach.call(document.querySelectorAll('[data-copy]'), function (btn) {
+      btn.addEventListener('click', function () {
+        var value = document.getElementById(btn.getAttribute('data-copy')).textContent;
+        copyText(value).then(function () {
+          btn.textContent = Homey.__('pair.connect.copied');
+          btn.classList.add('xs-copied');
+        }, function () {
+          // Could not copy: select the value so the user can copy it manually.
+          var range = document.createRange();
+          range.selectNodeContents(document.getElementById(btn.getAttribute('data-copy')));
+          var sel = window.getSelection();
+          sel.removeAllRanges();
+          sel.addRange(range);
+          btn.textContent = Homey.__('pair.connect.copy_manual');
+        });
+        setTimeout(function () {
+          btn.textContent = Homey.__('pair.connect.copy_password');
+          btn.classList.remove('xs-copied');
+        }, 2000);
+      });
+    });
+
+    refreshEl.addEventListener('click', function () {
+      Homey.emit('refresh').then(function () {
+        refreshEl.textContent = Homey.__('pair.connect.refresh_sent');
+        setTimeout(function () { refreshEl.textContent = Homey.__('pair.connect.refresh'); }, 3000);
+      }).catch(function (err) {
+        Homey.alert(err && err.message ? err.message : String(err));
+      });
+    });
+
+    continueEl.addEventListener('click', function () {
+      clearTimeout(timer);
+      Homey.showView('list_devices');
+    });
+
+    // Go straight to the device list when everything is already set up.
+    Homey.emit('should_skip').then(function (skip) {
+      if (skip) return Homey.showView('list_devices');
+      document.getElementById('xs-loading').style.display = 'none';
+      document.getElementById('xs-content').style.display = '';
+      poll();
+      return undefined;
+    }).catch(function () {
+      document.getElementById('xs-loading').style.display = 'none';
+      document.getElementById('xs-content').style.display = '';
+      poll();
+    });
+  })();
+</script>

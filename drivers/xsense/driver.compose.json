@@ -1,0 +1,83 @@
+{
+  "name": {
+    "en": "X-Sense device",
+    "nl": "X-Sense apparaat"
+  },
+  "class": "sensor",
+  "capabilities": [],
+  "platforms": [
+    "local"
+  ],
+  "connectivity": [
+    "lan"
+  ],
+  "pair": [
+    {
+      "id": "connect"
+    },
+    {
+      "id": "list_devices",
+      "template": "list_devices",
+      "navigation": {
+        "prev": "connect",
+        "next": "add_devices"
+      }
+    },
+    {
+      "id": "add_devices",
+      "template": "add_devices"
+    }
+  ],
+  "settings": [
+    {
+      "type": "group",
+      "label": {
+        "en": "Device information",
+        "nl": "Apparaatinformatie"
+      },
+      "children": [
+        {
+          "id": "info_model",
+          "type": "label",
+          "label": {
+            "en": "Model",
+            "nl": "Model"
+          },
+          "value": ""
+        },
+        {
+          "id": "info_firmware",
+          "type": "label",
+          "label": {
+            "en": "Firmware",
+            "nl": "Firmware"
+          },
+          "value": ""
+        },
+        {
+          "id": "info_serial",
+          "type": "label",
+          "label": {
+            "en": "Serial number",
+            "nl": "Serienummer"
+          },
+          "value": ""
+        },
+        {
+          "id": "info_station",
+          "type": "label",
+          "label": {
+            "en": "Base station",
+            "nl": "Basisstation"
+          },
+          "value": ""
+        }
+      ]
+    }
+  ],
+  "images": {
+    "small": "{{driverAssetsPath}}/images/small.png",
+    "large": "{{driverAssetsPath}}/images/large.png",
+    "xlarge": "{{driverAssetsPath}}/images/xlarge.png"
+  }
+}

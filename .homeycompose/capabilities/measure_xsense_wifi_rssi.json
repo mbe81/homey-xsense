@@ -1,0 +1,10 @@
+{
+  "type": "number",
+  "title": { "en": "Wi-Fi signal", "nl": "Wifi-signaal" },
+  "units": { "en": "dBm" },
+  "decimals": 0,
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "insights": true
+}

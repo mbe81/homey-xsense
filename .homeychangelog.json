@@ -1,0 +1,10 @@
+{
+  "0.2.0": {
+    "en": "Run a self test or mute a detector from its device settings. Device information shows the serial number as in the X-Sense app.",
+    "nl": "Voer een zelftest uit of demp een melder vanuit de apparaatinstellingen. Apparaatinformatie toont het serienummer zoals in de X-Sense app."
+  },
+  "0.1.0": {
+    "en": "First version: local connection to the X-Sense SBS50 base station.",
+    "nl": "Eerste versie: lokale verbinding met het X-Sense SBS50 basisstation."
+  }
+}

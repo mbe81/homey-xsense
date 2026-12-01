@@ -1,0 +1,13 @@
+{
+  "title": {
+    "en": "The alarm !{{is|is not}} muted",
+    "nl": "Het alarm !{{is|is niet}} gedempt"
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=xsense&capabilities=xsense_muted"
+    }
+  ]
+}

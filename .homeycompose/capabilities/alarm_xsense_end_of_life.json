@@ -1,0 +1,19 @@
+{
+  "type": "boolean",
+  "title": {
+    "en": "End of life",
+    "nl": "Einde levensduur"
+  },
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "insights": true,
+  "insightsTitleTrue": {
+    "en": "End of life reached",
+    "nl": "Einde levensduur bereikt"
+  },
+  "insightsTitleFalse": {
+    "en": "End of life cleared",
+    "nl": "Einde levensduur opgeheven"
+  }
+}

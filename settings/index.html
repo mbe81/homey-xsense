@@ -1,0 +1,206 @@
+<!doctype html>
+<html>
+<head>
+  <script type="text/javascript" src="/homey.js" data-origin="settings"></script>
+  <style>
+    .status-ok { color: #15803d; font-weight: 600; }
+    .status-bad { color: #b91c1c; font-weight: 600; }
+    .mono { font-family: ui-monospace, Menlo, monospace; font-size: 12px; word-break: break-all; }
+    table { width: 100%; border-collapse: collapse; }
+    td, th { text-align: left; padding: 4px 6px; vertical-align: top; border-bottom: 1px solid rgba(128,128,128,.2); }
+    .connect td:first-child { width: 40%; opacity: .75; }
+    .log td { font-size: 12px; }
+    .hint { opacity: .75; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <h1 class="homey-title" data-i18n="settings.title">X-Sense Local</h1>
+
+  <fieldset class="homey-form-fieldset">
+    <legend class="homey-form-legend" data-i18n="settings.connect_title">Enter in the X-Sense app</legend>
+    <p class="hint" data-i18n="settings.connect_hint">
+      Base station settings → Connect to Home Assistant. Enter these values exactly.
+    </p>
+    <table class="connect">
+      <tr><td data-i18n="settings.address">Broker address</td><td class="mono" id="address">…</td></tr>
+      <tr><td data-i18n="settings.port">Port</td><td class="mono" id="portShown">…</td></tr>
+      <tr><td data-i18n="settings.username">Username</td><td class="mono" id="usernameShown">…</td></tr>
+      <tr><td data-i18n="settings.password">Password</td><td class="mono" id="passwordShown">…</td></tr>
+    </table>
+    <p>
+      <span data-i18n="settings.broker">Broker</span>: <span id="brokerState">…</span>
+    </p>
+    <p class="status-bad" id="lastError" style="display:none"></p>
+  </fieldset>
+
+  <fieldset class="homey-form-fieldset">
+    <legend class="homey-form-legend" data-i18n="settings.change_title">Change connection settings</legend>
+    <div class="homey-form-group">
+      <label class="homey-form-label" for="port" data-i18n="settings.port">Port</label>
+      <input class="homey-form-input" id="port" type="number" min="1" max="65535" />
+    </div>
+    <div class="homey-form-group">
+      <label class="homey-form-label" for="username" data-i18n="settings.username">Username</label>
+      <input class="homey-form-input" id="username" type="text" autocomplete="off" />
+    </div>
+    <div class="homey-form-group">
+      <label class="homey-form-label" for="password" data-i18n="settings.password">Password</label>
+      <input class="homey-form-input" id="password" type="text" autocomplete="off" />
+    </div>
+    <button id="save" class="homey-button-primary-full" data-i18n="settings.save">Save</button>
+  </fieldset>
+
+  <fieldset class="homey-form-fieldset">
+    <legend class="homey-form-legend" data-i18n="settings.clients_title">Connected base stations</legend>
+    <div id="clients">…</div>
+  </fieldset>
+
+  <fieldset class="homey-form-fieldset">
+    <legend class="homey-form-legend" data-i18n="settings.devices_title">Discovered detectors</legend>
+    <div id="devices">…</div>
+    <button id="refresh" class="homey-button-secondary-full" data-i18n="settings.refresh">Request update</button>
+  </fieldset>
+
+  <fieldset class="homey-form-fieldset">
+    <legend class="homey-form-legend" data-i18n="settings.debug_title">Diagnostics</legend>
+    <label class="homey-form-checkbox">
+      <input class="homey-form-checkbox-input" id="debug" type="checkbox" />
+      <span class="homey-form-checkbox-checkmark"></span>
+      <span class="homey-form-checkbox-text" data-i18n="settings.debug">Debug logging</span>
+    </label>
+    <p class="hint" data-i18n="settings.debug_hint">Only needed when troubleshooting. Adds detailed messages to the app log.</p>
+  </fieldset>
+
+  <fieldset class="homey-form-fieldset">
+    <legend class="homey-form-legend" data-i18n="settings.recent_title">Recent messages</legend>
+    <div id="recent">…</div>
+  </fieldset>
+
+  <script type="text/javascript">
+    function esc(value) {
+      return String(value == null ? '' : value)
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+
+    function text(id, value) {
+      document.getElementById(id).textContent = value;
+    }
+
+    function onHomeyReady(Homey) {
+      var t = function (key, fallback) {
+        var v = Homey.__(key);
+        return v && v !== key ? v : fallback;
+      };
+
+      function loadSettings() {
+        ['port', 'username', 'password'].forEach(function (key) {
+          Homey.get(key, function (err, value) {
+            if (err) return Homey.alert(err);
+            document.getElementById(key).value = value == null ? '' : value;
+            if (key === 'password') text('passwordShown', value || '');
+          });
+        });
+      }
+
+      function render(status) {
+        text('address', status.address || t('settings.address_unknown', 'Homey IP address'));
+        text('portShown', status.port);
+        text('usernameShown', status.username || '');
+
+        var state = document.getElementById('brokerState');
+        state.textContent = status.listening ? t('settings.listening', 'running') : t('settings.not_listening', 'not running');
+        state.className = status.listening ? 'status-ok' : 'status-bad';
+
+        var err = document.getElementById('lastError');
+        if (status.authFailed && !status.lastError) {
+          err.style.display = '';
+          err.textContent = t('settings.auth_failed', 'The base station tried to connect, but the username or password is wrong.');
+          return renderRest(status);
+        }
+        err.style.display = status.lastError ? '' : 'none';
+        err.textContent = (status.lastError || '') + (status.retryAt && !status.listening
+          ? ' ' + t('settings.retry_at', 'Retrying at') + ' ' + new Date(status.retryAt).toLocaleTimeString()
+          : '');
+        renderRest(status);
+      }
+
+      function renderRest(status) {
+        document.getElementById('clients').innerHTML = status.clients.length
+          ? '<table>' + status.clients.map(function (c) {
+            return '<tr><td class="mono">' + esc(c.clientId) + '</td><td>' + esc(c.address) +
+              '</td><td>' + esc(new Date(c.connectedAt).toLocaleString()) + '</td></tr>';
+          }).join('') + '</table>'
+          : '<p class="hint">' + esc(t('settings.no_clients', 'No base station connected yet.')) + '</p>';
+
+        document.getElementById('devices').innerHTML = status.devices.length
+          ? '<table>' + status.devices.map(function (d) {
+            var values = Object.keys(d.values).map(function (k) {
+              var v = d.values[k]; return esc(k) + '=' + esc(v !== null && typeof v === 'object' ? JSON.stringify(v) : v);
+            }).join(', ');
+            return '<tr><td>' + esc(d.model || '') + '<br><span class="mono">' + esc(d.id) + '</span></td><td class="mono">' +
+              (values || esc(d.capabilities.join(', '))) + '</td></tr>';
+          }).join('') + '</table>'
+          : '<p class="hint">' + esc(t('settings.no_devices', 'No detectors discovered yet.')) + '</p>';
+
+        document.getElementById('recent').innerHTML = status.recent.length
+          ? '<table class="log">' + status.recent.map(function (m) {
+            return '<tr><td>' + esc(new Date(m.time).toLocaleTimeString()) + (m.retain ? ' (R)' : '') +
+              '</td><td><span class="mono">' + esc(m.topic) + '</span><br><span class="mono">' + esc(m.payload) + '</span></td></tr>';
+          }).join('') + '</table>'
+          : '<p class="hint">' + esc(t('settings.no_messages', 'No messages received yet.')) + '</p>';
+      }
+
+      function refresh() {
+        Homey.api('GET', '/status', null, function (err, status) {
+          if (err) return;
+          render(status);
+        });
+      }
+
+      document.getElementById('save').addEventListener('click', function () {
+        var port = parseInt(document.getElementById('port').value, 10);
+        var username = document.getElementById('username').value.trim();
+        var password = document.getElementById('password').value;
+        if (!(port >= 1 && port <= 65535)) return Homey.alert(t('settings.invalid_port', 'Invalid port'));
+        if (!username || !password) return Homey.alert(t('settings.credentials_required', 'Username and password are required'));
+
+        Homey.set('port', port, function (e1) {
+          if (e1) return Homey.alert(e1);
+          Homey.set('username', username, function (e2) {
+            if (e2) return Homey.alert(e2);
+            Homey.set('password', password, function (e3) {
+              if (e3) return Homey.alert(e3);
+              text('passwordShown', password);
+              Homey.alert(t('settings.saved', 'Saved. Update the X-Sense app with the new values.'));
+              setTimeout(refresh, 1500);
+            });
+          });
+        });
+      });
+
+      document.getElementById('refresh').addEventListener('click', function () {
+        Homey.api('POST', '/refresh', null, function (err) {
+          if (err) return Homey.alert(err);
+          Homey.alert(t('settings.refresh_sent', 'Update requested'));
+        });
+      });
+
+      var debugEl = document.getElementById('debug');
+      Homey.get('debug', function (err, value) {
+        if (!err) debugEl.checked = !!value;
+      });
+      debugEl.addEventListener('change', function () {
+        Homey.set('debug', debugEl.checked, function (err) {
+          if (err) Homey.alert(err);
+        });
+      });
+
+      loadSettings();
+      refresh();
+      setInterval(refresh, 5000);
+      Homey.ready();
+    }
+  </script>
+</body>
+</html>
